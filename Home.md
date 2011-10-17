@@ -14,7 +14,7 @@ Here's a list of all released and planned features (the ones without link):
 
 1. Macro tools
 2. Class declaration tools
-3. String interpolation and logging
+3. Advanced logging
 4. Collections
 5. Fast and compact serialization
 6. Declarative DSL for creation of DOMish structures
