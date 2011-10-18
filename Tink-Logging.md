@@ -8,14 +8,16 @@ This should make it simpler to insert log statements into terse code.
 	var a = [1, 2, 3, 4];
 	var b = { foo: 5 };
 	var c = "hello";
-        if (a[1] < b.foo) say(c);
-        //now let's assume, the above doesn't do what's expected and so we want to log a few things:
+	if (a[1] < b.foo) say(c);
+
+	//now let's assume, the above doesn't do what's expected and so we want to log a few things:
 	if (tink.Debug.log(a[1] < b.foo, a[1], b.foo, c)) trace(c);
+
 	//the line above is translated to:
 	if ({
-		 var tmp;//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
-		 trace(["a[1] < b.foo : " + (tmp = a[1] < b.foo), "a[1] : " + a[1], "b.foo : " + b.foo, "c : " + c].join(", ");
-		 tmp;
+		var tmp;//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
+		trace(["a[1] < b.foo : " + (tmp = a[1] < b.foo), "a[1] : " + a[1], "b.foo : " + b.foo, "c : " + c].join(", "));
+		tmp;
 	}) say(c);
 
 As said before, `log` will generate plain `trace` statements so that it integrates well with any logging utilities that build upon `haxe.Log.trace`, such as [haxe.Firebug](http://haxe.org/api/haxe/firebug).
