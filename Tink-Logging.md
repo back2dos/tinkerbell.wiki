@@ -19,5 +19,6 @@ This should make it simpler to insert log statements into terse code.
 		trace(["a[1] < b.foo : " + (tmp = a[1] < b.foo), "a[1] : " + a[1], "b.foo : " + b.foo, "c : " + c].join(", "));
 		tmp;
 	}) say(c);
+	//so this will output: a[1] < b.foo : true, a[1] : 2, b.foo : 5, c : hello
 
 As said before, `log` will generate plain `trace` statements so that it integrates well with any logging utilities that build upon `haxe.Log.trace`, such as [haxe.Firebug](http://haxe.org/api/haxe/firebug).
