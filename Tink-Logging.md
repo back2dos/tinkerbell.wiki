@@ -1,0 +1,19 @@
+Tinkerbell bundles `tink.Debug`, which aims at making logging a lot easier. Currently, there's only one straight forward macro for logging, at it's called ... wait for it ... `log`.
+
+What the macro does is take a variable number of expressions and generate a vanilla `trace`-statement, that prints out the expressions and their values. Also, the generated expression evaluates to the value of the first expression.
+
+Example:
+
+	var a = [1, 2, 3, 4];
+	var b = { foo: 5 };
+	var c = "hello";
+	var d = tink.Debug.log(a[1], b.foo, c);
+	//the line above is translated to:
+	var d = {
+		 var tmp = a[1];//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
+		 trace(["a[1]", tmp, "b.foo", b.foo, "c", c].join(", ");
+		 tmp;
+	}
+
+What this means is you can wrap any expression in a log statement without side effects. And as long as any further parameters you add are side-effect free, the whole statement stays side-effect free.  
+This should make it simpler to insert log statements into terse code.
