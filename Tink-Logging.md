@@ -11,7 +11,7 @@ What the macro does is take a variable number of expressions and generate a vani
 	//the line above is translated to:
 	var d = {
 		 var tmp = a[1];//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
-		 trace(["a[1]", tmp, "b.foo", b.foo, "c", c].join(", ");
+		 trace(["a[1] : " + tmp, "b.foo : " + b.foo, "c : " + c].join(", ");
 		 tmp;
 	}
 
