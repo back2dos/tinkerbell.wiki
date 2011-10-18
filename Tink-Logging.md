@@ -2,7 +2,7 @@ Tinkerbell bundles `tink.Debug`, which aims at making logging a lot easier. Curr
 
 What the macro does is take a variable number of expressions and generate a vanilla `trace`-statement, that prints out the expressions and their values. Also, the generated expression evaluates to the value of the first expression.
 
-Example:
+**Example:**
 
 	var a = [1, 2, 3, 4];
 	var b = { foo: 5 };
@@ -17,3 +17,5 @@ Example:
 
 What this means is you can wrap any expression in a log statement without side effects. And as long as any further parameters you add are side-effect free, the whole statement stays side-effect free.  
 This should make it simpler to insert log statements into terse code.
+
+As said before, `log` will generate plain `trace` statements so that it integrates well with any logging utilities that build upon `haxe.Log.trace`, such as [haxe.Firebug](http://haxe.org/api/haxe/firebug).
