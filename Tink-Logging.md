@@ -13,8 +13,8 @@ This should make it simpler to insert log statements into terse code.
 	if (tink.Debug.log(a[1] < b.foo, a[1], b.foo, c)) trace(c);
 	//the line above is translated to:
 	if ({
-		 var tmp = a[1] < b.foo;//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
-		 trace(["a[1] : " + a[1], "b.foo : " + b.foo, "c : " + c].join(", ");
+		 var tmp;//actually "tmp" is not the identifier used here. Tink will instead generate a variable name that is more likely to be unique.
+		 trace(["a[1] < b.foo : " + (tmp = a[1] < b.foo), "a[1] : " + a[1], "b.foo : " + b.foo, "c : " + c].join(", ");
 		 tmp;
 	}) say(c);
 
