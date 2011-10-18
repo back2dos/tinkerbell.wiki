@@ -13,7 +13,7 @@ This library is for all those haXe programmers who share the belief, that progra
 Here's a list of all released and planned features (the ones without link):
 
 1. Macro tools
-2. Class declaration tools
+2. [Tink Class Declaration](https://github.com/back2dos/tinkerbell/wiki/Tink-Class-Declaration)
 3. Advanced logging
 4. Collections
 5. Fast and compact serialization
