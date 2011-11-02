@@ -71,6 +71,6 @@ Rules for constructor generation:
 
 * If a constructor is found, the constructor is conserved.
 * If the existing constructor is explicitly private or public, it will remain private or public. Otherwise it will become public as soon as any parameter needs to be added
-* If no constructor is found, a public empty constructor is created (currently without any super statement)
+* If no constructor is found, a public empty constructor is created (currently without any super statement). If there is a super-class and the super-class has a constructor, an error is generated.
 * All additional arguments are appended to the argument list in order of appearance. 
 * All initialization statements are executed in order of appearance and before the existing constructor body (if any exists)
