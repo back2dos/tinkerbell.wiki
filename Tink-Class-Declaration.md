@@ -1,6 +1,6 @@
 By implementing the empty `tink.Tink` interface, it is possible to use a number of metadata tags and other syntactic sugar for a very terse class declaration:
 
-# Accessors
+# Accessor generation
 
 The `@:prop` tag is used to create shorthand accessors on fields. As of now, it skips properties, as well as static and explicitly private fields. Usage:
 
@@ -41,7 +41,7 @@ Compiles to:
 Please not however, if the second parameter is merely `_`, then no setter is generated and the field is readonly.
 * **Using `@:read` instead**, one can declare readonly fields, with a plain getter, or a custom one, if used with 1 argument.
 
-# Initialization
+# Initialization during definition
 
 **This feature is still experimental.**
 
@@ -74,3 +74,37 @@ Rules for constructor generation:
 * If no constructor is found, a public empty constructor is created (currently without any super statement). If there is a super-class and the super-class has a constructor, an error is generated.
 * All additional arguments are appended to the argument list in order of appearance. 
 * All initialization statements are executed in order of appearance and before the existing constructor body (if any exists)
+
+# Syntactic delegation
+
+Tinkerbell supports syntactic delegation for both fields and methods. Usage example:
+
+        //let's take two sample classes
+        class Foo {
+             public function fooX(x:X):Void;
+             public function yFoo():Y;
+        }
+        class Bar {
+             public var barVar:V;
+             public function doBar(a:A, b:B, c:C):R;
+        }
+        //and now we can do
+        class FooBar {
+             @:forward var foo:Foo;
+             @:forward var bar:Bar;
+        }
+        //which corresponds to
+        class FooBar {
+             var foo:Foo;
+             var bar:Bar;
+             public function fooX(x) return foo.fooX(x)
+             public function yFoo() return foo.yFoo()
+             @:prop(bar.barVar, bar.barVar = param) var barVar:V;//see accessor generation
+             public function doBar(a, b, c) return bar.doBar(a,b,c)
+        }
+
+Rules:
+
+- Forward is generated per member in order of appearance
+- If a member with a given name already exists, no forward statement is generated (i.e. if `FooBar` already had a method `fooX` in the above statement, the forwarding method would not be generated)
+- As of now no conflict resolution with super classes occurs
