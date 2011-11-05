@@ -1,6 +1,10 @@
-By implementing the empty `tink.Tink` interface, it is possible to use a number of metadata tags and other syntactic sugar for a very terse class declaration:
+By implementing the empty `tink.Tink` interface, it is possible to use a number of metadata tags and other syntactic sugar for very terse class declaration:
 
-# Accessor generation
+- [Accessor generation](#accessors)
+- [Initialization during definition](#initialization)
+- [Syntactic delegation](#delegation)
+
+## <a name="accessors">Accessor generation</a>
 
 The `@:prop` tag is used to create shorthand accessors on fields. As of now, it skips properties, as well as static and explicitly private fields. Usage:
 
@@ -41,7 +45,7 @@ Compiles to:
 Please not however, if the second parameter is merely `_`, then no setter is generated and the field is readonly.
 * **Using `@:read` instead**, one can declare readonly fields, with a plain getter, or a custom one, if used with 1 argument.
 
-# Initialization during definition
+## <a name="initialization">Initialization during definition</a>
 
 **This feature is still experimental.**
 
@@ -75,7 +79,7 @@ Rules for constructor generation:
 * All additional arguments are appended to the argument list in order of appearance. 
 * All initialization statements are executed in order of appearance and before the existing constructor body (if any exists)
 
-# Syntactic delegation
+## <a name="delegation">Syntactic delegation</a>
 
 Tinkerbell supports syntactic delegation for both fields and methods. Usage example:
 
