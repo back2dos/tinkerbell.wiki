@@ -42,7 +42,7 @@ Consider this macro:
 		});
 	}
 
-Expansion of the macro probably wouldn't clarify a thing. Simply put, it takes any expression and returns its AST, all the while performing a number of substitutions:
+Expansion of the inner macro probably wouldn't clarify a thing. Simply put, it takes any expression and returns its AST, all the while performing a number of substitutions:
 
 - `$ident` will be replaced with the value of `ident` in the outer context
 - `$(anything)` will be replaced with the value of `anything` in the outer context. Thus `$ident` is actually equivalent to `$(ident)`.
