@@ -1,6 +1,6 @@
 Tinkerbell offers a variety of macro tools to help writing your own macros. Although there is a somewhat bigger inner structure to the `tink.macro.tools`-package hosting them, there are only two modules you actually want to use:
 
-## <a name="macrotools">MacroTools</a>MacroTools
+## <a name="macrotools">MacroTools</a>
 
 This module combines a number of classes, that are intended for use through `using`-syntax. This includes:
 
