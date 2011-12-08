@@ -12,6 +12,6 @@ This library is for all those haXe programmers who share the belief, that progra
 
 Here's a list of all released and planned features (the ones without link):
 
-1. Macro tools
+1. [Macro tools](https://github.com/back2dos/tinkerbell/wiki/Tink-Macro-Tools)
 2. [Class declaration tools](https://github.com/back2dos/tinkerbell/wiki/Tink-Class-Declaration)
 3. [Logging tools](https://github.com/back2dos/tinkerbell/wiki/Tink-Logging)
