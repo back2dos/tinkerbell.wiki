@@ -60,7 +60,7 @@ The above macro in action:
 
 ### Notes
 
-- `AST.build` requires you to import `haxe.macro.Expr` to the calling scope. This limitation could be lifted, but the expected performance cost seems to high. Feel free to provide a patch and some numbers to prove me wrong ;)
+- `AST.build` requires you to import `haxe.macro.Expr` to the calling scope. This limitation could be lifted, but the expected performance cost seems too high. Feel free to provide a patch and some numbers to prove me wrong ;)
 - `AST.build` is very stable. It is one of the oldest and most reviewed parts of the library (had over a dozen rewrites thus far). 
 - `AST.build` accepts a `Position` parameter. I suggest using it, otherwise tracking down errors can become a nightmare quickly.
 - The return type of `AST.build` is unknown to haXe because of limitations of calling macros in macros. If your outer macro is not in an `#if macro`-block, the compiler will pickup the type in the non-macro pass and even offer you auto-completion for `Expr` and you can easily forget. So please beware of that.
