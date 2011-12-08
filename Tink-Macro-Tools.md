@@ -21,11 +21,11 @@ This module combines a number of classes, that are intended for use through `usi
 
 		//...
 
-3. Conversion for `ComplexType` <-> `Type`
+3. Conversion for `ComplexType` <-> `Type` - both ways through outrageous but reliable (as far as I can tell) hacks :-D
 4. String conversion for expressions and types
 5. ...
 
-Please note that MacroTools is mostly there for reasons of flexibility. The package may be refactored in the future, but the behavior of `MacroTools` itself will remain. Or to be more precise: I will endeavor to document any changes to it henceforth.
+Please note that `MacroTools` is mostly there for reasons of flexibility. The package may be refactored in the future, but the behavior of `MacroTools` itself will remain. Or to be more precise: I will endeavor to document any changes to it henceforth.
 
 ## <a name="ast">AST</a>
 
