@@ -1,4 +1,6 @@
-Tinkerbell bundles `tink.Debug`, which aims at making logging a lot easier. Currently, there's only one straight forward macro for logging, at it's called ... wait for it ... `log`.
+Tinkerbell bundles `tink.Debug`, which aims at facilitating debugging. Currently, there is one straight forward macros for logging and assertions respectively, and they are called ... wait for it ... `log` and `assert`. Please note that both macros are skipped when not compiling in debug mode.
+
+## Debug.log
 
 What the macro does is take a variable number of expressions and generate a vanilla `trace`-statement, that prints out the expressions and their values. Also, the generated expression evaluates to the value of the first expression. What this means is you can wrap any expression in a log statement without side effects. And as long as any further parameters you add are side-effect free, the whole statement stays side-effect free.  
 This should make it simpler to insert log statements into terse code.
@@ -21,4 +23,10 @@ This should make it simpler to insert log statements into terse code.
 	}) say(c);
 	//so this will output: a[1] < b.foo : true, a[1] : 2, b.foo : 5, c : hello
 
-As said before, `log` will generate plain `trace` statements so that it integrates well with any logging utilities that build upon `haxe.Log.trace`, such as [haxe.Firebug](http://haxe.org/api/haxe/firebug).
+As said before, `log` will generate plain `trace` statements so that it integrates well with any logging utilities that build upon `haxe.Log.trace`, such as [haxe.Firebug](http://haxe.org/api/haxe/firebug).  
+When not in debug mode, the `log` macro will merely return the first expression.
+
+## Debug.assert
+
+This variadic macro allows you to just write a number of expressions of type bool, all of which will be checked against `true` at runtime. If a check fails, then the macro will throw an exception, telling you which expression did not evaluate to `true`. 
+In the foreseeable future, thrown exception will also contain information about the values of the sub-expressions. 
