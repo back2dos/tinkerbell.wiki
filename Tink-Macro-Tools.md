@@ -1,4 +1,7 @@
-Tinkerbell offers a variety of macro tools to help writing your own macros. Although there is a somewhat bigger inner structure to the `tink.macro.tools`-package hosting them, there are only two modules you actually want to use:
+Tinkerbell offers a variety of macro tools to help writing your own macros.  
+[They are available separately on haxelib as `tink_macros`.](http://lib.haxe.org/p/tink_macros)
+
+Although there is a somewhat bigger inner structure to the `tink.macro.tools`-package hosting them, there are only two modules you actually want to use:
 
 ## <a name="macrotools">MacroTools</a>
 
