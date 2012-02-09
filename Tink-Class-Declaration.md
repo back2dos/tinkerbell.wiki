@@ -53,9 +53,9 @@ Tink also allows field initialization during definition. Please note, that this 
 Usage:
 
     class A implements Tink {
-          var a:Int = _;
+          var a:Int = _;//initialize from constructor
           var b:Int = 5;//initialize with expression
-          var c:Int = (6);
+          var c:Int = (6);//initialize from constructor with default value
     }
 
 Will compile to:
