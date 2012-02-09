@@ -49,8 +49,7 @@ Please not however, if the second parameter is merely `_`, then no setter is gen
 
 **This feature is still experimental.**
 
-Tink also allows field initialization during definition. Please note, that this only works for variables, not for properties, since haXe syntax won't allow initialization statements on properties.
-Usage:
+Tink allows field initialization during definition like so:
 
     class A implements Tink {
           var a:Int = _;//initialize from constructor
