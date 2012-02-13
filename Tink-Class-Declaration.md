@@ -1,4 +1,4 @@
-By implementing the empty `tink.TinkClass` interface, it is possible to use a number of metadata tags and other syntactic sugar for very terse class declaration:
+By implementing the empty `tink.lang.Cls` interface, it is possible to use a number of metadata tags and other syntactic sugar for very terse class declaration:
 
 - [Accessor generation](#accessors)
 - [Initialization during definition](#initialization)
@@ -8,7 +8,7 @@ By implementing the empty `tink.TinkClass` interface, it is possible to use a nu
 
 The `@:prop` tag is used to create shorthand accessors on fields. As of now, it skips properties, as well as static and explicitly private fields. Usage:
 
-    class A implements Tink {
+    class A implements tink.lang.Cls {
         @:prop var a:Float;
         @:prop(Math.max(param, 5)) var b:Float;
         @:prop(b * 2, b = param / 2) var c:Float;
@@ -19,7 +19,7 @@ The `@:prop` tag is used to create shorthand accessors on fields. As of now, it 
 
 Compiles to:
 
-    class A implements Tink {
+    class A implements tink.lang.Cls {
         public var a(get_a, set_a):Float;
         public var b(get_b, set_b):Float;
         public var c(get_c, set_c):Float;
@@ -51,7 +51,7 @@ Please not however, if the second parameter is merely `_`, then no setter is gen
 
 Tink allows field initialization during definition like so:
 
-    class A implements Tink {
+    class A implements tink.lang.Cls {
           var a:Int = _;//initialize from constructor
           var b:Int = 5;//initialize with expression
           var c:Int = (6);//initialize from constructor with default value
@@ -59,7 +59,7 @@ Tink allows field initialization during definition like so:
 
 Will compile to:
 
-    class A implements Tink {
+    class A implements tink.lang.Cls {
           var a:Int;
           var b:Int;
           var c:Int;
@@ -82,7 +82,7 @@ Rules for constructor generation:
 
 Tinkerbell supports syntactic delegation for both fields and methods. The basic idea is, that you can automatically have the delegating class call methods or access properties on the objects it is delegating to. In the simpler of two cases, the class delegates to one of its members. A very simple example:
 
-      class Stack implements TinkClass {
+      class Stack implements tink.lang.Cls {
            @:forward(push, pop, iterator, length) var elements:Array;
            public function new() {
                 this.elements = [];
@@ -93,7 +93,7 @@ Here, we are forwarding the calls `push`, `pop`, `iterator` as well as the field
 
 Another example:
 
-      class OrderedHash<T> implements TinkClass {
+      class OrderedHash<T> implements tink.lang.Cls {
           var keyList:Array<String> = [];
           @:forward var map:Hash<T> = new Hash<T>();
           public function new() {}
@@ -134,12 +134,12 @@ Usage example:
              public function doBar(a:A, b:B, c:C):R;
         }
         //and now we can do
-        class FooBar {
+        class FooBar implements tink.lang.Cls {
              @:forward var foo:Foo;
              @:forward var bar:Bar;
         }
         //which corresponds to
-        class FooBar {
+        class FooBar implements tink.lang.Cls {
              var foo:Foo;
              var bar:Bar;
              public function fooX(x) return foo.fooX(x)
@@ -153,7 +153,7 @@ Usage example:
 This kind of forwarding may appear a little strange at first, but let's see this in action:
 
         //Foo and Bar defined in the example above
-        class FooBar2 implements TinkClass {
+        class FooBar2 implements tink.lang.Cls {
              var fields:Hash<Dynamic>;
              @:forward function (foo:Foo, bar:Bar) {
                    get: fields.get($name),
