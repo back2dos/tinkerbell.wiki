@@ -1,4 +1,4 @@
-Tinkerbell bundles `tink.Debug`, which aims at facilitating debugging. Currently, there is one straight forward macros for logging and assertions respectively, and they are called ... wait for it ... `log` and `assert`. Please note that both macros are skipped when not compiling in debug mode.
+Tinkerbell bundles `tink.devtools.Debug`, which aims at facilitating debugging. Currently, there is one straight forward macros for logging and assertions respectively, and they are called ... wait for it ... `log` and `assert`. Please note that both macros are skipped when not compiling in debug mode.
 
 ## Debug.log
 
@@ -13,7 +13,7 @@ This should make it simpler to insert log statements into terse code.
 	if (a[1] < b.foo) say(c);
 
 	//now let's assume, the above doesn't do what's expected and so we want to log a few things:
-	if (tink.Debug.log(a[1] < b.foo, a[1], b.foo, c)) trace(c);
+	if (tink.devtools.Debug.log(a[1] < b.foo, a[1], b.foo, c)) trace(c);
 
 	//the line above is translated to:
 	if ({
@@ -29,4 +29,4 @@ When not in debug mode, the `log` macro will merely return the first expression.
 ## Debug.assert
 
 This variadic macro allows you to just write a number of expressions of type bool, all of which will be checked against `true` at runtime. If a check fails, then the macro will throw an exception, telling you which expression did not evaluate to `true`. 
-In the foreseeable future, thrown exception will also contain information about the values of the sub-expressions. 
+It is planned for the thrown exception to also contain information about the values of the sub-expressions. 
