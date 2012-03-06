@@ -3,7 +3,7 @@ The `tink_macros` package is [separately available on haxelib](http://lib.haxe.o
 It has three main components:
 
 - [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural 
-- [Macro mangling with `tink.macro.tools.MacroTools`](#wiki-mangling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/)
+- [Macro tooling with `tink.macro.tools.MacroTools`](#wiki-tooling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/)
 - [Type building with `tink.macro.build.MemberTransformer`](#wiki-building): provides a simplified infrastructure to perform [type building](http://haxe.org/manual/macros/build)
 
 ## <a name="ast">AST building</a>
@@ -45,7 +45,7 @@ The above macro in action:
 - The return type of `AST.build` is unknown to haXe because of limitations of calling macros in macros. If your outer macro is not in an `#if macro`-block, the compiler will pickup the type in the non-macro pass and even offer you auto-completion for `Expr` and you can easily forget. So please beware of that.
 - `AST.build` should be used with caution, partly because of the limitation above. Walking around in macro-in-macro-land with limited type safety is not really robust. Most common tasks can be solved with `MacroTools` instead. `AST.build` is perfectly suitable for prototyping and playing around, figuring out the right syntax and so forth. Almost all my macros start out based on it, and all important ones get broken down to `MacroTools` instead, which gives you power and safety at a reasonable overhead.
 
-## <a name="mangling">Macro Mangling</a>
+## <a name="tooling">Macro Tooling</a>
 
 The module `tink.macro.tools.MacroTools` bundles a whole number of extensions to facilitate operating on the types used by macros. Be sure to get familiar with `Outcome` from `tink_core` as quite a number of operations return it.
 
