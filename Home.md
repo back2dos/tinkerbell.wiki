@@ -10,7 +10,7 @@ This library is for all those haXe programmers who share the belief, that progra
 
 ### Structure and features
 
-Tinkerbell is comprised of several specific parts, separately available on [haxelib](http://lib.haxe.org/).
+Tinkerbell is comprised of several parts, each with a specific scope and separately available on [haxelib](http://lib.haxe.org/).
 
 Currently these include:
 
