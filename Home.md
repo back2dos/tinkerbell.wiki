@@ -14,6 +14,6 @@ Tinkerbell is comprised of several specific parts, separately available on [haxe
 
 Currently these include:
 
-- [tink_properties](tink_properties) - cross platform property reflection
-- [tink_core](tink_core) - core utilities
-- [tink_macros](tink_macros) - macro-utility library
+- [`tink_properties`](tink_properties) - cross platform property reflection
+- [`tink_core`](tink_core) - core utilities
+- [`tink_macros`](tink_macros) - macro-utility library
