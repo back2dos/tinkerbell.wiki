@@ -14,6 +14,6 @@ Tinkerbell is comprised of several parts, each with a specific scope and separat
 
 Currently these include:
 
-- [`tink_properties`](tink_properties) - cross platform property reflection
-- [`tink_core`](tink_core) - core utilities
-- [`tink_macros`](tink_macros) - macro-utility library
+- [`tink_properties`](wiki/tink_properties) - cross platform property reflection
+- [`tink_core`](wiki/tink_core) - core utilities
+- [`tink_macros`](wiki/tink_macros) - macro-utility library
