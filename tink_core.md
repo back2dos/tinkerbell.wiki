@@ -73,6 +73,6 @@ Here is some example code for neko file access:
 			//will throw an exception if the file is not there
 			
 			var equal = MyFile.getContent('path/to/file').map(haxe.Md5.encode).equals(otherMd5Sig);
-			//will be true, if the file could be openend and it's content's Md5 signature is equal to otherMd5Sig
+			//will be true, if the file could be openend and its content's Md5 signature is equal to otherMd5Sig
 		}
 	}
