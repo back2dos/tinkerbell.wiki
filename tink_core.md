@@ -36,3 +36,43 @@ Converts an arbitrary value to a successful `Outcome`.
 Converts an arbitrary value to a failed `Outcome`.
 * `function isSuccess<D,F> ( outcome:Outcome<D,F> ):Bool`  
 Tells whether an outcome was successful.
+
+Here is some example code for neko file access:
+
+	using tink.core.types.Outcome;
+	enum FileAccessError {
+		NoSuchFile(path:String);
+		CannotOpen(path:String, reason:Dynamic);
+	}
+	class MyFile {
+		static public function getContent(path:String) {
+			return
+				if (neko.FileSystem.exists(path)) 
+					try {
+						neko.io.File.getContent(path).asSuccess();
+					}
+					catch (e:Dynamic) {
+						CannotOpen(path, e).asFailure();
+					}
+				else
+					NoSuchFile(path).asFailure();
+		}
+	}
+	class Main {
+		static function main() {
+			switch (MyFile.getContent('path/to/file')) {
+				case Success(s): trace('file content: ' + s);
+				case Failure(f):
+					switch (f) {
+						case NoSuchFile(path): trace('file not found: ' + path);
+						case CannotOpen(path, reason): trace('failed to open file ' + path + ' because ' + Std.string(reason));
+					}
+			}
+			
+			trace('other file content: ' + MyFile.getContent('path/to/other_file').sure());
+			//will throw an exception if the file is not there
+			
+			var equal = MyFile.getContent('path/to/file').map(haxe.Md5.encode).equals(otherMd5Sig);
+			//will be true, if the file could be openend and it's content's Md5 signature is equal to otherMd5Sig
+		}
+	}
