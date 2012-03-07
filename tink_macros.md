@@ -3,7 +3,7 @@ The `tink_macros` package is [separately available on haxelib](http://lib.haxe.o
 It has three main components:
 
 - [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural 
-- [Macro tooling with `tink.macro.tools.MacroTools`](#wiki-tooling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/)
+- [Macro tooling with `tink.macro.tools.MacroTools`](#wiki-tooling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/):
 - [Type building with `tink.macro.build.MemberTransformer`](#wiki-building): provides a simplified infrastructure to perform [type building](http://haxe.org/manual/macros/build)
 
 ## <a name="ast">AST building</a>
@@ -49,6 +49,20 @@ The above macro in action:
 
 The module `tink.macro.tools.MacroTools` bundles a whole number of extensions to facilitate operating on the types used by macros. Be sure to get familiar with `Outcome` from `tink_core` as quite a number of operations return it.
 
+Overview:
+
+- [Expression tools](#wiki-expression_tools)
+  - [Basic functions](#wiki-expression_tools_basic)
+  - [Extracting constants](#wiki-expression_tools_constants)
+  - [Building simple expressions](#wiki-expression_tools_simple)
+  - [Building complex expressions](#wiki-expression_tools_complex)
+  - [Type inspection](#wiki-expression_tools_inspection)
+  - [Advanced stuff](#wiki-expression_tools_advanced)
+- [Type tools](#wiki-type_tools)
+- [Function tools](#wiki-functions_tools)
+- [Operation tools](#wiki-operation_tools)
+- [Position tools](#wiki-position_tools)
+
 Here is some example code to illustrate how `MacroTools` can be used to write more concise code:
 
 	package ;
@@ -87,9 +101,9 @@ Here is some example code to illustrate how `MacroTools` can be used to write mo
 
 Here's an overview of all the helpers MacroTools will give you. Because of `using` the first argument becomes the `owner` of the function.
 
-### Expression tools
+###<a name="expression_tools" /> Expression tools
 
-#### Basic functions
+####<a name="expression_tools_basic" /> Basic functions
 
 - `function at(e:ExprDef, ?pos:Position):Expr`  
 A short hand for creating expression as for example `EReturn(value).at(position)`, instead of the more verbose `{ expr: EReturn(value), pos: position }`.
@@ -103,7 +117,7 @@ Converts an expression into the corresponding haXe source code
 - `function log(e:Expr, ?pos:Position:PosInfos):Expr`  
 Traces the string representation of a haXe expression and returns it right away. Very convenient way to see why the hell your macro isn't working.
 
-#### Reading constants
+####<a name="expression_tools_constants" /> Extracting constants
 
 - `function isWildcard(e:Expr):Bool`  
 Checks whether an expression is the identifier `_`
@@ -116,7 +130,7 @@ Attempts extracting an identifier from an expression
 - `function getName(e:Expr):Outcome<String, MacroError<String>>`  
 Attempts extracting a name, i.e. a string constant or identifier from an expression
 
-#### Building simple expressions
+####<a name="expression_tools_simple" /> Building simple expressions
 
 - `function toExpr(v:Dynamic, ?pos:Position):Expr`  
 Converts a constant to a corresponding haXe expression. For example `5` would become `{ expr: EConst(CInt('5'), pos: pos }`
@@ -137,7 +151,7 @@ A shorthand to return the sum of two expressions
 - `function assign(target:Expr, value:Expr, ?pos:Position):Expr`
 Generates an assign statement.
 
-#### Complex expressions
+####<a name="expression_tools_complex" /> Building complex expressions
 
 - `function toBlock(exprs:Iterable<Expr>, ?pos:Position):Expr`  
 Takes multiple expressions and turns them into a block
@@ -154,7 +168,7 @@ Generates a simple if statement.
 - `function iterate(target:Expr, body:Expr, ?loopVar:String = 'i', ?pos:Position):Expr`  
 Will loop over `target` with a loop variable called `loopVar` using `body`-
 
-#### Type inspection
+####<a name="expression_tools_inspection" /> Type inspection
 
 - `function is(e:Expr, c:ComplexType):Bool`  
 Tells you whether a given expression has a given type. 
@@ -164,7 +178,7 @@ Inspects, whether an expression is iterable (i.e. `Iterable` or `Iterator`) and 
 - `function typeof(expr:Expr, ?locals):Outcome<Type, MacroError<Dynamic>>`  
 Attempts to determine the type of an expression.
 
-#### Advanced stuff
+####<a name="expression_tools_advanced" /> Advanced stuff
 
 - `function transform(source:Expr, transformer:Expr->Expr, ?pos:Position):Expr`  
 Will traverse an expression inside out and build a new one through the supplied transformer.
@@ -182,7 +196,7 @@ This will is a way to "bounce" out of a macro for a while. Assume you have this 
          function onBounce() trace(block[1].typeof().sure());
          [block[0], onBounce.bounce(block[1].pos)].toBlock();
 
-### Type tools
+###<a name="type_tools" /> Type tools
 
 - `function getID(t:Type):Null<String>`  
 Returns a String identifier for a type if available.
@@ -202,7 +216,7 @@ Will tell you whether a field is a variable or not. Signature is likely to chang
 - `function toComplex(type:Type, ?pretty = false):ComplexType`  
 Will convert a `Type` to a `ComplexType` through a bit of a hack. The intermediary resulting code is rather unreadable. You can avoid this by setting `pretty` to true, but this option is not yet fully supported.
 
-### Function tools
+###<a name="functions_tools" /> Function tools
 
 - `function toExpr(f:Function, ?name:String, ?pos:Position):Expr`  
 Converts a function to an expression, i.e. a local function definition.
@@ -211,7 +225,7 @@ Builds a function from an expression. Please note that although `params` mirrors
 - `function toArg(name:String, ?t:ComplexType, ?opt = false, ?value:Expr = null):FunctionArg`  
 A shorthand to create function arguments.
 
-### Operation tools
+###<a name="operation_tools" /> Operation tools
 
 - `function get(o:Binop, e:Expr):Outcome < { e1:Expr, e2:Expr, pos:Position }, MacroError<String>>`  
 Attempts to extract a specific binary operation from an expression.
@@ -225,7 +239,7 @@ Attempts to extract a specific unary operation from an expression.
 - `function getUnop(e:Expr):Outcome<{ op:Unop, e:Expr, postFix:Bool, pos:Position }, MacroError<String>>`  
 Attempts to decompose an expression into the parts of a unary operation.
 
-### Position tools
+###<a name="position_tools" /> Position tools
 
 - `function getPos(pos:Position):Position`  
 Returns the position itself or `Context.currentPos()` if it's null.
