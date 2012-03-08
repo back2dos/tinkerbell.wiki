@@ -209,8 +209,9 @@ Checks whether one type is a subtype of another. Returns an `Outcome` to give ba
 - `function toType(t:ComplexType, ?pos:Position):Outcome<Type, MacroError<Dynamic>>`  
 Attempts converting a `ComplextType` to a `Type`. This can fail for a number of reasons, such as no actual type being known for a supplied path.
 - `function asTypePath(s:String, ?params:Array<TypeParam>, ?sub:String):ComplexType`  
-Will
-function reduce(type:Type, ?once:Bool):Type
+Will build a `ComplexType` from a '.'-separated path.
+- `function reduce(type:Type, ?once:Bool):Type`  
+Reduces a type by following `TType` and resolving `TLazy`.
 - `function isVar(field:ClassField):Bool`  
 Will tell you whether a field is a variable or not. Signature is likely to change soon.
 - `function toComplex(type:Type, ?pretty = false):ComplexType`  
