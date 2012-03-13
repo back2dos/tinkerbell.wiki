@@ -19,6 +19,6 @@ Currently these include:
 - [`tink_macros`](wiki/tink_macros) - the ultimate macro utility belt
 - [`tink_collections`](wiki/tink_collections) - a collection of collections
 - [`tink_lang`](wiki/tink_lang) - a syntactic sugar bowl
-- [`tink_lang`](wiki/tink_reactive) - reactive programming framework
+- [`tink_reactive`](wiki/tink_reactive) - reactive programming framework
 
 This list is sorted by dependency, i.e. there is dependency among these parts, but an item never depends on the items listed below it.
