@@ -10,7 +10,7 @@ The binding mechanism consists of three distinct layers, with these tasks:
 
 ### Change interception
 
-Because runtime modification of a given object is not possible across all haXe targets, in order to intercept changes on that object, the object must in fact notify us of such changes. This sounds like a lot of work, but as an extension to tink_lang, we can use the @:bindable metadata to let tink generate the necessary code. To those familiar with AS3, you will find this to be similar to [Bindable]. Here's an example:
+Because runtime modification of a given object is not possible across all haXe targets, in order to intercept changes on that object, the object must in fact notify us of such changes. This sounds like a lot of work, but as an extension to `tink_lang`, we can use the `@:bindable` metadata to let tink generate the necessary code. To those familiar with AS3, you will find this to be similar to `[Bindable]`. Here's an example:
 
      class Person implements tink.lang.Cls {
           @:bindable var firstName:String = "John";
