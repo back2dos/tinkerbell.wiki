@@ -208,8 +208,10 @@ Converts a `ComplextType` to corresponding haXe code. You will find that `Type` 
 Checks whether one type is a subtype of another. Returns an `Outcome` to give back information on *why* `t` is not a subtype of `of`.
 - `function toType(t:ComplexType, ?pos:Position):Outcome<Type, MacroError<Dynamic>>`  
 Attempts converting a `ComplextType` to a `Type`. This can fail for a number of reasons, such as no actual type being known for a supplied path.
-- `function asTypePath(s:String, ?params:Array<TypeParam>, ?sub:String):ComplexType`  
-Will build a `ComplexType` from a '.'-separated path.
+- `function asTypePath(s:String, ?params:Array<TypeParam>):TypePath`  
+Will build a `TypePath` from a '.'-separated path.
+- `function asComplexType(s:String, ?params:Array<TypeParam>):ComplexType`  
+A shortcut to `asTypePath` to build a `ComplexType` from a '.'-separated path.
 - `function reduce(type:Type, ?once:Bool):Type`  
 Reduces a type by following `TType` and resolving `TLazy`.
 - `function isVar(field:ClassField):Bool`  
