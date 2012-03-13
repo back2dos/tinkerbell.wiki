@@ -126,7 +126,7 @@ Attempts extracting an integer constant from an expression
 - `function getString(e:Expr):Outcome<String, MacroError<String>>`  
 Attempts extracting a string constant from an expression
 - `function getIdent(e:Expr):Outcome<String, MacroError<String>>`  
-Attempts extracting an identifier from an expression
+Attempts extracting an identifier from an expression. Note that an identifier can be a CIdent or CType, with the only difference being the capitalization of the first letter.
 - `function getName(e:Expr):Outcome<String, MacroError<String>>`  
 Attempts extracting a name, i.e. a string constant or identifier from an expression
 
