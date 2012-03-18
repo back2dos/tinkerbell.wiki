@@ -1,6 +1,7 @@
-Tinkerbell is a general purpose library for haXe.
+Tinkerbell is a general purpose library for haXe with two core missions:
 
-This is a very early version, with only a small part of the planned features released. Feedback is hugely appreciated.
+- greatly facilitate macro programming
+- leverage the macro system to provide robust, type safe and cross-platform solutions to common problems
 
 ### Personal Note
 
@@ -20,5 +21,6 @@ Currently these include:
 - [`tink_lang`](wiki/tink_lang) - a syntactic sugar bowl
 - [`tink_collections`](wiki/tink_collections) - a collection of collections
 - [`tink_reactive`](wiki/tink_reactive) - reactive programming framework
+
 
 This list is sorted by dependency, i.e. there is dependency among these parts, but an item never depends on the items listed below it.
