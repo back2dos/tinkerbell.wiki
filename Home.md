@@ -18,6 +18,7 @@ Currently these include:
 - [`tink_properties`](wiki/tink_properties) - cross platform property reflection
 - [`tink_core`](wiki/tink_core) - core utilities
 - [`tink_macros`](wiki/tink_macros) - the ultimate macro utility belt
+- [`tink_markup`](wiki/tink_markup) - fully loaded template language
 - [`tink_lang`](wiki/tink_lang) - a syntactic sugar bowl
 - [`tink_collections`](wiki/tink_collections) - a collection of collections
 - [`tink_reactive`](wiki/tink_reactive) - reactive programming framework
