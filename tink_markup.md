@@ -1,5 +1,7 @@
 The `tink_markup` package is [separately available on haxelib](http://lib.haxe.org/p/tink_markup) and deals with generating XML, HTML and DOM-ish structures in general.  
 
+**IMPORTANT NOTE**: Currently the library does no escaping. This feature will be added soon (at least to some extent), but for now *you* have to make sure that you don't break your markup or introduce XSS vulnerabilities.
+
 Currently the library provides a single [EDSL](http://c2.com/cgi/wiki?EmbeddedDomainSpecificLanguage) to generate XMLs. In simpler terms, it can be thought of as a template language, where templates are expressed through haXe expressions embedded in haXe code. The syntax is largely inspired by [haml](http://haml-lang.com/) and its derivatives. 
 
 ### Sample usage
@@ -78,3 +80,10 @@ The different markup flavors and output mechanics are exposed through `tink.mark
  - **ids and classes**: they can be noted as `$node[$id.class1.class2.class3]` yielding `<node id="id" class="class1 class2 class3" />` or (as a further shortcut) `[$id.class1.class2.class3]` yielding `<div id="id" class="class1 class2 class3" />`
  - **single children**: the notation `$parent < $child` can be used as a shorthand for single children yielding `<parent><child /></parent>`. Please note that this will *not* work for more than one child.
  - **group attribute copy**: `$node([prop1,prop2]=source)` is a shortcut for `$node(prop1=source.prop1, prop2=source.prop2)`
+
+### Why use it?
+
+- It is currently one of the fastest haXe template engines around - [test with this](https://github.com/back2dos/tinkerbell/blob/master/tests/src/markup/SpeedTest.hx)
+- It is directly embedded in your code, i.e. you can use all of haXe's features within the template, such as `using`, switching on enums, or calling pretty much any other haXe code you'd like.
+- It is type safe
+- Is has a lot of potential for the future. Unlike actual template engines, `tink_markup` isn't designed to produce strings, but happens to do a good job at it. It is intended to generate any kind of tree-ish structures. It is actually intended to become a UI description language like MXML and XAML and to output complex views. While the syntax might take a while getting used to, once you have learned it any new output method will be at your disposal instantly.
