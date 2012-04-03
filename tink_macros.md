@@ -193,7 +193,7 @@ Similar to `tag` will return an expression, only this time it is simply `null` w
 - `function bounce(f:Void->Expr, ?pos:Position):Expr`  
 This will is a way to "bounce" out of a macro for a while. Assume you have this expression: `{ var a = 5, b = 6; a + b; }` and you want to analyze the second statement, you either have to track variables manually, or you won't be able to determine the expression's type. What you would do here is something like this (stupid example):  
 
-         function onBounce() trace(block[1].typeof().sure());
+         function onBounce() { trace(block[1].typeof().sure()); return block[1]; }
          [block[0], onBounce.bounce(block[1].pos)].toBlock();
 
 ###<a name="type_tools" /> Type tools
