@@ -145,7 +145,7 @@ Creates a binary operation on a given expression.
 - `function drill(parts:Array<String>, ?pos:Position):Expr`  
 Creates an expression, that "drills" through an array of Strings as a chain of identifiers. For example `['foo', 'bar', 'baz'].drill()` will generate the code `foo.bar.baz`.
 - `function resolve(s:String, ?pos:Position):Expr`  
-A shortcut to drill, only with a '.'-separated path. Especially helpful when calling global functions: `haxe.Log.trace.resolve().call(["Hello world".toExpr()])`
+A shortcut to drill, only with a '.'-separated path. Especially helpful when calling global functions: `"haxe.Log.trace".resolve().call(["Hello world".toExpr()])`
 - `function add(e1:Expr, e2:Expr, ?pos:Position):Expr`  
 A shorthand to return the sum of two expressions
 - `function assign(target:Expr, value:Expr, ?pos:Position):Expr`
