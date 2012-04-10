@@ -184,6 +184,8 @@ Attempts to determine the type of an expression.
 Will traverse an expression inside out and build a new one through the supplied transformer.
 - `function substitute(source:Expr, vars:Dynamic<Expr>, ?pos:Position):Expr`  
 Will build a new expression substituting identifiers given found as fields of `vars` through the corresponding expressions.
+- `function map(source:Expr, f:Expr->Array<VarDecl>->Expr, ctx:Array<VarDecl>, ?pos:Position):Expr`  
+Similar to transform, but handles expressions in top-down order and keeps track of variable declarations. Only expressions that are not changed by the transformer function f are traversed further.
 - `function tag<D>(e:Expr, data:D):Expr`  
 Will annotate an expression. This is basically done by creating a block such as `{ id; e; }`, where `id` is an integer constant used to link the expression to its annotation. This works because in haXe blocks evaluate to their last expressions. As a consequence of that, you can tag an expression multiple times, shadowing the previous annotations.
 - `function untag<D>(e:Expr):{ data:D, e:Expr }`  
