@@ -16,7 +16,7 @@ Consider this macro:
 		return AST.build( {
 			var tmp = $e;
 			function (v) {
-				return $e.eval__field = v;
+				return tmp.eval__field = v;
 			}
 		});
 	}
