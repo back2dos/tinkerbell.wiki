@@ -173,7 +173,7 @@ Will loop over `target` with a loop variable called `loopVar` using `body`-
 - `function is(e:Expr, c:ComplexType):Bool`  
 Tells you whether a given expression has a given type. 
 If you have a `Type` at hand, use `toComplex` to convert it to a complex type.
-- `function isIterable(target:Expr):Outcome<Type, MacroError<Dynamic>>`  
+- `function getIterType(target:Expr):Outcome<Type, MacroError<Dynamic>>`  
 Inspects, whether an expression is iterable (i.e. `Iterable` or `Iterator`) and returns the element type if so.
 - `function typeof(expr:Expr, ?locals):Outcome<Type, MacroError<Dynamic>>`  
 Attempts to determine the type of an expression.
