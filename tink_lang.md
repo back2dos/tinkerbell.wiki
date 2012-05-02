@@ -49,8 +49,6 @@ Please not however, if the second parameter is merely `_`, then no setter is gen
 
 ## <a name="initialization">Initialization during definition</a>
 
-**This feature is still experimental.**
-
 Tink allows field initialization during definition like so:
 
     class A implements tink.lang.Cls {
@@ -71,6 +69,8 @@ Will compile to:
                 this.c = c;
           }
     }
+
+IMPORTANT: Using this kind of initialization will bypass setters and write to the field directly. If you wish to initialize the field through its setter, you will have to do so in the constructor. 
 
 Rules for constructor generation:
 
