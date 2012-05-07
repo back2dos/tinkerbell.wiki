@@ -1,7 +1,9 @@
 Tinkerbell is a general purpose library for haXe with two core missions:
 
-- greatly facilitate macro programming
+- greatly facilitate macro programming<sup>*</sup>
 - leverage the macro system to provide robust, type safe and cross-platform solutions to common problems
+
+<sup>*</sup> If you are having trouble getting started with macro programming at all, [this tutorial by Simon](http://code.google.com/p/hx-macro-examples/wiki/CompileTimeTemplates) is exactly what you're looking for.
 
 ### Personal Note
 
