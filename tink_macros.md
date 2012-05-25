@@ -2,7 +2,7 @@ The `tink_macros` package is [separately available on haxelib](http://lib.haxe.o
 
 It has three main components:
 
-- [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural 
+- [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural way one would expect things to work
 - [Macro tooling with `tink.macro.tools.MacroTools`](#wiki-tooling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/):
 - [Type building with `tink.macro.build.MemberTransformer`](#wiki-building): provides a simplified infrastructure to perform [type building](http://haxe.org/manual/macros/build)
 
