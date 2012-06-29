@@ -99,7 +99,7 @@ Here is some example code to illustrate how `MacroTools` can be used to write mo
 		}	
 	}
 
-Here's an overview of all the helpers MacroTools will give you. Because of `using` the first argument becomes the `owner` of the function.
+Here's an overview of all the helpers MacroTools will give you. Because of `using` the first argument becomes the "owner" of the function.
 
 ###<a name="expression_tools" /> Expression tools
 
