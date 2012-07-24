@@ -2,9 +2,14 @@ The `tink_lang` package bundles a number of syntactic sugars and [is separately 
 
 Currently all extended syntax becomes available to classes implementing `tink.lang.Cls`. In doing so, three features become available:
 
+- [Debug output](#debug)
 - [Accessor generation](#accessors)
 - [Initialization during definition](#initialization)
 - [Syntactic delegation](#delegation)
+
+## <a name="debug">Debug output</a>
+
+Prefixing a class with the `@:verbose` metadata will cause the compiler to output warnings at the position of each field, indicating the fields generated from the syntactic sugar used.
 
 ## <a name="accessors">Accessor generation</a>
 
