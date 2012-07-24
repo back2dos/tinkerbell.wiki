@@ -21,7 +21,7 @@ The `@:prop` tag is used to create shorthand accessors on fields. As of now, it 
         @:prop(b * 2, b = param / 2) var c:Float;
         @:prop(a + b, _) var d:Float;
         @:read var e:Float;
-        @:read(a + c) var f:Float;
+        @:read( { trace(a); a + c } ) var f:Float;
     }
 
 Compiles to:
@@ -42,7 +42,7 @@ Compiles to:
         function set_c(param:Float):Float return { b = param / 2; this.c; }
         function get_d():Float return a + b
         function get_e():Float return this.e
-        function get_f():Float return a + c
+        function get_f():Float { trace(a); return a + c }
    }
 
 ### The Rules in Detail
