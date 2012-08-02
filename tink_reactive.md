@@ -1,6 +1,31 @@
 The `tink_reactive` package provides facilities for reactive programming and [is separately available on haxelib](http://lib.haxe.org/p/tink_reactive).
 
-As of now, `tink_reactive` focuses on property-based bindings, between a source and a site, where typically the source is an expression computed over your model and the site is a component from your UI intended to display the current value of that expression. The expression itself can be arbitrarily complex. However for the binding to update properly, all changes made to its sub-expressions must be interceptable.
+As of now, `tink_reactive` allows binding arbitrary expressions to either by `using tink.reactive.bindings.BindingTools;`:
+
+- a function (that will be called if the watched expression changes):
+
+        someFunction.bind(watchedExpression);
+
+- a property of an object (that will be updated if the watched expression changes)
+
+        someObject.bind(targetFieldName, watchedExpression);
+
+- ... more to come
+
+## Bindable Collections
+
+Currently, `tink_reactive` offers two basic bindable collections:
+
+### BindableArray
+
+This looks pretty much like an `Array`. However, since Haxe doesn't allow implementing array access, you will have to use `get`/`set` to access entries by key.  
+You can pass an arbitrary `Array` to the constructor to initialize a non-empty collection. Please note that the argument is not cloned, so direct changes to it will affect the `BindableArray` as well, but will fail to propagate the change. Unless you know exactly what you're doing, you shouldn't touch the `Array` afterward, or consider passing a copy every time.
+
+### BindableMap
+
+This class represents a bindable adapter around a `Map`, while implementing the same interface. You have to pass a `Map` upon construction and you should not modify it directly, because it can lead to unexpected results, much like with `BindableArray`.
+
+## The underlying mechanism
 
 The binding mechanism consists of three distinct layers, with these tasks:
 
@@ -45,16 +70,3 @@ There's two different update mechanisms:
         }
 
 The latter stands for a source expression, that is editable. An example use case for this is when you bind a source to a ui widget that allows editing, such as a text input, checkbox or slider. The core difference of this approach is, that the binding is given to the site abstracted as such a `Source` or `Editable`, whereby the site itself has control over when it 
-
-## Putting it to use
-
-This gist shows example usage: https://gist.github.com/2029110  
-You can see the code running [here](http://back2dos.de/bindings/).
-
-In the example the binding is created like so:
-
-      tf.text.bindExpr(Std.format('Hello ${firstName.text} ${lastName.text}! ${ticker.tick} seconds elapsed since you launched this app. And here\'s a bunch of useless numbers: ${{var a = []; for (i in 0...ticker.tick%5+1) a.push(i); a.join(", ");}}'));
-
-While that might look intimidating, it's in fact just `tf.text.bindExpr(someComplexExpression)` which in general is `site.property.bindExpr(source)` using the terminology introduced above. The `bindExpr` becomes available through `using tink.reactive.bindings.BindingTools;`
-
-Currently, this is the only comfortable way of creating bindings, but it should cover most use cases.
