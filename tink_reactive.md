@@ -23,7 +23,7 @@ You can pass an arbitrary `Array` to the constructor to initialize a non-empty c
 
 ### BindableMap
 
-This class represents a bindable adapter around a `Map`, while implementing the same interface. You have to pass a `Map` upon construction and you should not modify it directly, because it can lead to unexpected results, much like with `BindableArray`.
+This class represents a bindable adapter around a [`Map`](tink_collections), while implementing the same interface. You have to pass a `Map` upon construction and you should not modify it directly, because it can lead to unexpected results, much like with `BindableArray`.
 
 ## The underlying mechanism
 
