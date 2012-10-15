@@ -5,6 +5,7 @@ Currently all extended syntax becomes available to classes implementing `tink.la
 - [Debug output](#debug)
 - [Accessor generation](#accessors)
 - [Initialization during definition](#initialization)
+- [Extended for loop syntax](#for)
 - [Syntactic delegation](#delegation)
 
 ## <a name="debug">Debug output</a>
@@ -89,6 +90,53 @@ Rules for constructor generation:
 * If no constructor is found, a public empty constructor is created (currently without any super statement). If there is a super-class and the super-class has a constructor, an error is generated.
 * All additional arguments are appended to the argument list in order of appearance. 
 * All initialization statements are executed in order of appearance and before the existing constructor body (if any exists)
+
+## <a name="for">Extended for loop syntax</a>
+
+### Simultaneous loops and fallbacks
+
+With `tink_lang`, you can iterate over multiple targets at the same time.
+
+#### Example
+
+    var girls = ['Lilly', 'Peggy', 'Sue'];
+    var boys = ['Peter', 'Paul', 'Joe', 'John', 'Jack'];
+    for ([girl in girls, boy in boys])
+        trace(girl + ' loves ' + boy);
+    -- OUTPUT:
+    Lilly loves Peter
+    Peggy loves Paul
+    Sue loves Joe
+
+Now that's kind of bad luck for John and Jack. Luckily there's one person they can always lean on:
+
+    var girls = ['Lilly', 'Peggy', 'Sue'];
+    var boys = ['Peter', 'Paul', 'Joe', 'John', 'Jack'];
+    for ([girl in girls || 'Mommy', boy in boys])
+        trace(girl + ' loves ' + boy);
+    -- OUTPUT:
+    Lilly loves Peter
+    Peggy loves Paul
+    Sue loves Joe
+    Mommy loves John
+    Mommy loves Jack
+
+#### Rules
+
+To iterate over multiple targets, use the syntax `for ([v1 in target1, v2 in target2, ...]) body`. The iteration will stop as soon as any target is "depleted". You can avoid the depeletion of any target to stop the loop by specifying a *fallback* through `target || fallback`. If you specify fallbacks for all targets, the loop will continue until all targets are depleted. It is important to know that the fallback expression will be evaluated **every time** a fallback is needed, i.e. if it is not referentially transparent, it will lead to a different result every time.
+
+### Arbitrary step numerical loops
+
+The following syntax is allow with `tink_lang`:
+
+    for (i += step in min...max) body;
+    for (i -= step in max...min) body;
+
+This also works for float loops. The type of `step` will determine whether this is a for loop or an int loop.
+
+The downward loop is symmetrical to the upward loop, i.e. it will yield the same values, only in backward order. A upward loop will always start with min and stop just before max (except in the case of float precision issues), while an upward loop will always end with min, starting just "after" max.
+
+This syntax can be used with simultaneous looping and fallbacks.
 
 ## <a name="delegation">Syntactic delegation</a>
 
