@@ -2,48 +2,9 @@ The `tink_macros` package is [separately available on haxelib](http://lib.haxe.o
 
 It has three main components:
 
-- [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural way one would expect things to work
 - [Macro tooling with `tink.macro.tools.MacroTools`](#wiki-tooling): provides a set of [extensions](http://haxe.org/manual/using) to most of the [common macro types](http://haxe.org/api/haxe/macro/):
 - [Type building with `tink.macro.build.MemberTransformer`](#wiki-building): provides a simplified infrastructure to perform [type building](http://haxe.org/manual/macros/build)
-
-## <a name="ast">AST building</a>
-
-This is probably one of Tinkerbell's most "magic" feature. The class `tink.macro.tools.AST` declares a single macro that is used for macro creation through substitution in expression trees.
-
-Consider this macro:
-
-	@:macro static public function setter(e:Expr, field:String) {
-		return AST.build( {
-			var tmp = $e;
-			function (v) {
-				return tmp.eval__field = v;
-			}
-		});
-	}
-
-Expansion of the inner macro probably wouldn't clarify a thing. Simply put, it takes any expression and returns its AST, all the while performing a number of substitutions:
-
-- `$ident` will be replaced with the value of `ident` in the outer context
-- `$(anything)` will be replaced with the value of `anything` in the outer context. Thus `$ident` is actually equivalent to `$(ident)`.
-- strings starting with `eval__` will be substituted by the value the identifier defined by the rest of the string will evaluate to in the outer context (so in the upper example, "where `eval__field` was there will be the value of `field`")
-- strings starting with `tmp` will be substituted by a unique identifier as best as possible. The same string will be substituted by the same identifier again and again. This is so that one can simply use temporary variables in macros with low risk of colliding with outer context.
-
-The above macro in action:
-
-	var o = { foo: 5 };
-	var s = setter(o, 'foo');
-	trace(o);//{ foo => 5 }
-	s(10);
-	trace(o);//{ foo => 10 }
-	//var s = setter(o, 'bar');//if uncommented, will fail with "{ foo : Int } has no field bar"
-
-### Notes
-
-- `AST.build` requires you to import `haxe.macro.Expr` to the calling scope. This limitation could be lifted, but the expected performance cost seems too high. Feel free to provide a patch and some numbers to prove me wrong ;)
-- `AST.build` is very stable. It is one of the oldest and most reviewed parts of the library (had over a dozen rewrites thus far). 
-- `AST.build` accepts a `Position` parameter. I suggest using it, otherwise tracking down errors can become a nightmare quickly.
-- The return type of `AST.build` is unknown to haXe because of limitations of calling macros in macros. If your outer macro is not in an `#if macro`-block, the compiler will pickup the type in the non-macro pass and even offer you auto-completion for `Expr` and you can easily forget. So please beware of that.
-- `AST.build` should be used with caution, partly because of the limitation above. Walking around in macro-in-macro-land with limited type safety is not really robust. Most common tasks can be solved with `MacroTools` instead. `AST.build` is perfectly suitable for prototyping and playing around, figuring out the right syntax and so forth. Almost all my macros start out based on it, and all important ones get broken down to `MacroTools` instead, which gives you power and safety at a reasonable overhead.
+- [AST building with `tink.macro.tools.AST`](#wiki-ast): provides a form of [quasi-quotation](http://en.wikipedia.org/wiki/Quasi-quotation), which is a rather complicated term describing the natural way one would expect things to work
 
 ## <a name="tooling">Macro Tooling</a>
 
@@ -258,3 +219,48 @@ Attempts getting the result of the supplied outcome. If it is a failure, it will
 ## <a name="building">Type Building</a>
 
 Coming soon ... ;)
+
+## <a name="ast">AST building</a>
+
+***
+**NOTE:** This feature has been somewhat deprecated with Haxe's [macro reification](http://haxe.org/manual/macros#macro-reification). Although AST.build has some features that macro reification doesn't yet provide, it relies on macro-in-macro which means code build using [it is not eligible for compiler caching](http://haxe.org/manual/macros/advanced?version=15091#impact-of-compiler-cache-on-macros) and will thus lead to significantly increased build duration.
+
+If Haxe's support for Macro in Macro becomes better, further development of this feature might be resumed, but for now it is considered obsolete and only remains for compatibility reason. The rest of Tinkerbell doesn't use this feature any longer.
+***
+
+This is probably one of Tinkerbell's most "magic" feature. The class `tink.macro.tools.AST` declares a single macro that is used for macro creation through substitution in expression trees.
+
+Consider this macro:
+
+	@:macro static public function setter(e:Expr, field:String) {
+		return AST.build( {
+			var tmp = $e;
+			function (v) {
+				return tmp.eval__field = v;
+			}
+		});
+	}
+
+Expansion of the inner macro probably wouldn't clarify a thing. Simply put, it takes any expression and returns its AST, all the while performing a number of substitutions:
+
+- `$ident` will be replaced with the value of `ident` in the outer context
+- `$(anything)` will be replaced with the value of `anything` in the outer context. Thus `$ident` is actually equivalent to `$(ident)`.
+- strings starting with `eval__` will be substituted by the value the identifier defined by the rest of the string will evaluate to in the outer context (so in the upper example, "where `eval__field` was there will be the value of `field`")
+- strings starting with `tmp` will be substituted by a unique identifier as best as possible. The same string will be substituted by the same identifier again and again. This is so that one can simply use temporary variables in macros with low risk of colliding with outer context.
+
+The above macro in action:
+
+	var o = { foo: 5 };
+	var s = setter(o, 'foo');
+	trace(o);//{ foo => 5 }
+	s(10);
+	trace(o);//{ foo => 10 }
+	//var s = setter(o, 'bar');//if uncommented, will fail with "{ foo : Int } has no field bar"
+
+### Notes
+
+- `AST.build` requires you to import `haxe.macro.Expr` to the calling scope. This limitation could be lifted, but the expected performance cost seems too high. Feel free to provide a patch and some numbers to prove me wrong ;)
+- `AST.build` is very stable. It is one of the oldest and most reviewed parts of the library (had over a dozen rewrites thus far). 
+- `AST.build` accepts a `Position` parameter. I suggest using it, otherwise tracking down errors can become a nightmare quickly.
+- The return type of `AST.build` is unknown to haXe because of limitations of calling macros in macros. If your outer macro is not in an `#if macro`-block, the compiler will pickup the type in the non-macro pass and even offer you auto-completion for `Expr` and you can easily forget. So please beware of that.
+- `AST.build` should be used with caution, partly because of the limitation above. Walking around in macro-in-macro-land with limited type safety is not really robust. Most common tasks can be solved with `MacroTools` instead. `AST.build` is perfectly suitable for prototyping and playing around, figuring out the right syntax and so forth. Almost all my macros start out based on it, and all important ones get broken down to `MacroTools` instead, which gives you power and safety at a reasonable overhead.
