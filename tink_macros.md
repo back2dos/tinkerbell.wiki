@@ -225,7 +225,7 @@ Coming soon ... ;)
 ***
 **NOTE:** This feature has been somewhat deprecated with Haxe's [macro reification](http://haxe.org/manual/macros#macro-reification). Although AST.build has some features that macro reification doesn't yet provide, it relies on macro-in-macro which means code build using [it is not eligible for compiler caching](http://haxe.org/manual/macros/advanced?version=15091#impact-of-compiler-cache-on-macros) and will thus lead to significantly increased build duration.
 
-If Haxe's support for Macro in Macro becomes better, further development of this feature might be resumed, but for now it is considered obsolete and only remains for compatibility reason. The rest of Tinkerbell doesn't use this feature any longer.
+If Haxe's support for macro-in-macro becomes better, further development of this feature might be resumed, but for now it is considered obsolete and only remains for compatibility reason. The rest of Tinkerbell doesn't use this feature any longer.
 ***
 
 This is probably one of Tinkerbell's most "magic" feature. The class `tink.macro.tools.AST` declares a single macro that is used for macro creation through substitution in expression trees.
