@@ -158,23 +158,28 @@ This is a way to "bounce" out of a macro for a while. Assume you have this expre
 
          function onBounce() { trace(block[1].typeof().sure()); return block[1]; }
          [block[0], onBounce.bounce(block[1].pos)].toBlock();
-- `function match(pattern:Expr):Outcome<{ exprs:Dynamic<Expr>, names:Dynamic<String> }, String>`  
-This will match the target expression against a pattern. The pattern can extract variable sub-expressions and names, prefixed with EXPR__ and NAME__ respectively. As an example:
+- `function match(e:Expr, pattern:Expr):Outcome<{ exprs:Dynamic<Expr>, names:Dynamic<String> }, String>`  
+This will match the target expression against a pattern. The pattern can extract variable sub-expressions and names, prefixed with EXPR__ and NAME__ respectively, e.g.:
 
          var e = macro for (i in 0...10) trace(i);
          var pattern = macro for (NAME__loopVar in EXPR__loopTarget) EXPR__loopBody;
          switch(e.match(pattern)) {
              case Success(res):
-                  trace([res.names.loopVar, res.exprs.loopTarget.toString(), res.exprs.loopBody.toString()]);//[i, (0...10), trace(i)]
+                  trace([
+                      res.names.loopVar, 
+                      res.exprs.loopTarget.toString(), 
+                      res.exprs.loopBody.toString()
+                  ]);
+                  //output: [i, (0...10), trace(i)]
              default:
          }
 
 ###<a name="type_tools" /> Type tools
 
-- `function getID(t:Type):Null<String>`  
-Returns a String identifier for a type if available.
-- `function getFields(t:Type):Outcome<Array<ClassField>, String>`  
-Attempts to get all fields of a type.
+- `function getID(t:Type, ?reduced = true):Null<String>`  
+Returns a String identifier for a type if available. By default, the type will be reduced prior to getting its name (typedefs are resolved etc.). With `reduced = false` you can also get the name of a typedef.
+- `function getFields(t:Type, ?substituteParams = true):Outcome<Array<ClassField>, String>`  
+Attempts to get all fields of a type. By default, this call will perform a parameter substitution, i.e. called on `Array<Int>`, `pop` will be of type `Void->Int`. With `substituteParams = false`, `pop` will be of type `Void->T` instead. 
 - `function toString(t:ComplexType):String`  
 Converts a `ComplextType` to corresponding haXe code. You will find that `Type` actually is automatically converted to rather readable strings.
 - `function isSubTypeOf(t:Type, of:Type, ?pos:Position):Outcome < Type, MacroError<Dynamic> >`  
@@ -200,6 +205,8 @@ Converts a function to an expression, i.e. a local function definition.
 Builds a function from an expression. Please note that although `params` mirrors haXe syntax, constraints cannot yet be handled by the haXe typer.
 - `function toArg(name:String, ?t:ComplexType, ?opt = false, ?value:Expr = null):FunctionArg`  
 A shorthand to create function arguments.
+- `function getArgIdents(f:Function):Array<Expr>`  
+Will extract the argument list of a function as an expression list of identifiers (usefull when writing call-forwarding macros or the like).
 
 ###<a name="operation_tools" /> Operation tools
 
@@ -219,8 +226,12 @@ Attempts to decompose an expression into the parts of a unary operation.
 
 - `function getPos(pos:Position):Position`  
 Returns the position itself or `Context.currentPos()` if it's null.
+- `function makeBlankType(pos:Position):ComplexType`  
+Builds a "blank type", i.e. `Unknown`. Useful when you want to defer work to type inference.
 - `function error(pos:Position, error:Dynamic):Dynamic`  
 Raises an error at the given position.
+- `function errorExpr(pos:Position, error:Dynamic):Expr`  
+Returns an expression, the later compilation of which will cause an error to be raised. This will let your macro continue normally unlike `error`, which causes execution to stop and can lead to more errors, because other "processable" code is never transformed to valid Haxe code and the user is burried in tons of error messages.
 - `function makeFailure<A, Reason>(pos:Position, reason:Reason):Outcome<A, MacroError<Reason>>`  
 Creates a failed `Outcome` associated with the supplied position.
 - `function getOutcome< D, F >(pos:Position, outcome:Outcome< D, F >):D`  
