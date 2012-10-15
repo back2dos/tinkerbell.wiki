@@ -154,10 +154,20 @@ Will extract the annotations from an expression. Will throw an exception if no a
 - `function partial<D>(c:ComplexType, data:D, ?pos:Position):Expr`  
 Similar to `tag` will return an expression, only this time it is simply `null` with a given type. This only makes sense if `c` defines any functions callable when it's null (i.e. macro members or extension methods).
 - `function bounce(f:Void->Expr, ?pos:Position):Expr`  
-This will is a way to "bounce" out of a macro for a while. Assume you have this expression: `{ var a = 5, b = 6; a + b; }` and you want to analyze the second statement, you either have to track variables manually, or you won't be able to determine the expression's type. What you would do here is something like this (stupid example):  
+This is a way to "bounce" out of a macro for a while. Assume you have this expression: `{ var a = 5, b = 6; a + b; }` and you want to analyze the second statement, you either have to track variables manually, or you won't be able to determine the expression's type. What you would do here is something like this (stupid example):  
 
          function onBounce() { trace(block[1].typeof().sure()); return block[1]; }
          [block[0], onBounce.bounce(block[1].pos)].toBlock();
+- `function match(pattern:Expr):Outcome<{ exprs:Dynamic<Expr>, names:Dynamic<String> }, String>`  
+This will match the target expression against a pattern. The pattern can extract variable sub-expressions and names, prefixed with EXPR__ and NAME__ respectively. As an example:
+
+         var e = macro for (i in 0...10) trace(i);
+         var pattern = macro for (NAME__loopVar in EXPR__loopTarget) EXPR__loopBody;
+         switch(e.match(pattern)) {
+             case Success(res):
+                  trace([res.names.loopVar, res.exprs.loopTarget.toString(), res.exprs.loopBody.toString()]);//[i, (0...10), trace(i)]
+             default:
+         }
 
 ###<a name="type_tools" /> Type tools
 
