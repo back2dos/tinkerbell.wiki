@@ -17,7 +17,7 @@ Tinkerbell is comprised of several parts, each with a specific scope and separat
 
 Currently these include:
 
-- [`tink_properties`](wiki/tink_properties) - cross platform property reflection
+- [`tink_properties`](wiki/tink_properties) - cross platform property reflection (obsolete with Haxe 2.10+)
 - [`tink_core`](wiki/tink_core) - core utilities
 - [`tink_macros`](wiki/tink_macros) - the ultimate macro utility belt
 - [`tink_markup`](wiki/tink_markup) - fully loaded template language
