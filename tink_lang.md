@@ -142,8 +142,8 @@ This syntax can be used with simultaneous looping and fallbacks.
 
 Tinkerbell supports syntactic delegation for both fields and methods. The basic idea is, that you can automatically have the delegating class call methods or access properties on the objects it is delegating to. In the simpler of two cases, the class delegates to one of its members. A very simple example:
 
-      class Stack implements tink.lang.Cls {
-           @:forward(push, pop, iterator, length) var elements:Array;
+      class Stack<T> implements tink.lang.Cls {
+           @:forward(push, pop, iterator, length) var elements:Array<T>;
            public function new() {
                 this.elements = [];
            }
