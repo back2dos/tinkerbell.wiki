@@ -1,4 +1,4 @@
-The `tink_macros` package is [separately available on haxelib](http://lib.haxe.org/p/tink_macros) and aims at greatly facilitating macro development.
+The `tink_macros` package is [separately available on haxelib](http://lib.haxe.org/p/tink_macro) and aims at greatly facilitating macro development.
 
 It has three main components:
 
