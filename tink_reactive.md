@@ -69,4 +69,4 @@ There's two different update mechanisms:
             var value(get_value, set_value):T;
         }
 
-The latter stands for a source expression, that is editable. An example use case for this is when you bind a source to a ui widget that allows editing, such as a text input, checkbox or slider. The core difference of this approach is, that the binding is given to the site abstracted as such a `Source` or `Editable`, whereby the site itself has control over when it 
+The latter stands for a source expression, that is editable. An example use case for this is when you bind a source to a ui widget that allows editing, such as a text input, checkbox or slider. The core difference of this approach is, that the binding is given to the site abstracted as such a `Source` or `Editable`, whereby the site itself has control over when it gets updated.
